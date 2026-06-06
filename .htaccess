@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# 1. إذا كان الطلب يؤدي إلى مجلد حقيقي، اتركه يفتح
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# 2. إذا كان الطلب يؤدي إلى ملف حقيقي (مثل الـ css والـ js)، اتركه يفتح
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# 3. توجيه باقي الطلبات إلى index.php
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
