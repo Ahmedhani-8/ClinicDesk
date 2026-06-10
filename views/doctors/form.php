@@ -8,7 +8,7 @@
                     <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(CSRF::generateToken()); ?>">
                     <?php if (!empty($doctor['user_avatar'])): ?>
                         <div class="mb-3">
-                            <img src="<?php echo BASE_PATH . htmlspecialchars($doctor['user_avatar']); ?>" alt="Doctor" class="img-circle" style="width:96px;height:96px;object-fit:cover;">
+                            <img src="<?php echo htmlspecialchars(uploadUrl($doctor['user_avatar'])); ?>" alt="Doctor" class="img-circle" style="width:96px;height:96px;object-fit:cover;">
                         </div>
                     <?php endif; ?>
                     <?php if ($formAction === 'create'): ?>

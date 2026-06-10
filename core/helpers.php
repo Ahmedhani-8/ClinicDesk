@@ -128,3 +128,12 @@ function uploadPublicPath(string $absolutePath): string
     $pos = strpos($normalized, 'public/');
     return $pos === false ? $normalized : substr($normalized, $pos);
 }
+
+function uploadUrl(?string $path): string
+{
+    if ($path === null || $path === '') {
+        return '';
+    }
+
+    return 'index.php?page=file&action=avatar&path=' . rawurlencode($path);
+}

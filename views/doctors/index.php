@@ -15,7 +15,7 @@
                     <td><?php echo (int) $d['id']; ?></td>
                     <td>
                         <?php if (!empty($d['user_avatar'])): ?>
-                            <img src="<?php echo BASE_PATH . htmlspecialchars($d['user_avatar']); ?>" alt="Doctor" class="img-circle" style="width:48px;height:48px;object-fit:cover;">
+                            <img src="<?php echo htmlspecialchars(uploadUrl($d['user_avatar'])); ?>" alt="Doctor" class="img-circle" style="width:48px;height:48px;object-fit:cover;">
                         <?php else: ?>-<?php endif; ?>
                     </td>
                     <td><?php echo htmlspecialchars($d['user_name']); ?></td>
